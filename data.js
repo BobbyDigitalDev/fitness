@@ -3109,6 +3109,173 @@ const gymWorkoutsData = [
       }
     ],
     note: "Session against the Full-Body A guide at Lifetime Gym, synced through JSONBin. startedAt 2026-11-25T21:21:34.429Z, endedAt 2026-11-25T22:49:47.992Z (4:21-5:49 PM EST, ~88 min). Left elbow clicking again during Incline Chest Press (Bobby's note); his right elbow clicked on Nov 18 during Seated Shoulder Press. Merged 2026-11-26."
+  },
+  {
+    date: "2026-11-27",
+    gym: "Lifetime Gym",
+    label: "Full-Body B",
+    startTime: "16:51",
+    endTime: "18:23",
+    duration: 92,
+    exercises: [
+      {
+        name: "Seated Shoulder Press",
+        note: "",
+        sets: [
+          { reps: 10, weight: 50, feel: "Just right" },
+          { reps: 10, weight: 50, feel: "Just right" },
+          { reps: 10, weight: 50, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Seated Cable Row",
+        note: "Bobby's note: Let's start the next time I do this at 120lbs.",
+        sets: [
+          { reps: 20, weight: 100, feel: "Just right" },
+          { reps: 15, weight: 120, feel: "Just right" },
+          { reps: 15, weight: 130, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Romanian Deadlift",
+        note: "",
+        sets: [
+          { reps: 12, weight: 94, feel: "Just right" },
+          { reps: 12, weight: 94, feel: "Just right" },
+          { reps: 12, weight: 94, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Extension",
+        note: "First logged Leg Extension as a standing part of Full-Body B (added to the guide 2026-11-26).",
+        sets: [
+          { reps: 15, weight: 50, feel: "Just right" },
+          { reps: 15, weight: 50, feel: "Just right" },
+          { reps: 15, weight: 50, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Rear Delt Fly",
+        note: "",
+        sets: [
+          { reps: 12, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Flat/Machine Chest Press",
+        note: "",
+        sets: [
+          { reps: 15, weight: 55, feel: "Easy" },
+          { reps: 15, weight: 60, feel: "Just right" },
+          { reps: 15, weight: 70, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Half-Kneeling DB Anti-Rotation Press",
+        note: "",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body B guide at Lifetime Gym, synced through JSONBin. startedAt 2026-11-27T21:51:06.593Z, endedAt 2026-11-27T23:23:09.029Z (4:51-6:23 PM EST, ~92 min). Chest Press top weight was 70 lb vs 80 lb in earlier Full-Body B sessions, at 15 reps per set. Merged 2026-12-02."
+  },
+  {
+    date: "2026-11-29",
+    gym: "Lifetime Gym",
+    label: "Full-Body C",
+    startTime: "10:26",
+    endTime: "12:00",
+    duration: 94,
+    exercises: [
+      {
+        name: "Incline Chest Press",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lat Pulldown",
+        note: "",
+        sets: [
+          { reps: 20, weight: 115, feel: "Just right" },
+          { reps: 15, weight: 120, feel: "Just right" },
+          { reps: 12, weight: 125, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Press",
+        note: "",
+        sets: [
+          { reps: 20, weight: 160, feel: "Just right" },
+          { reps: 20, weight: 180, feel: "Just right" },
+          { reps: 15, weight: 200, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Curl",
+        note: "",
+        sets: [
+          { reps: 20, weight: 60, feel: "Just right" },
+          { reps: 20, weight: 70, feel: "Just right" },
+          { reps: 15, weight: 80, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lateral Raises",
+        note: "",
+        sets: [
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Chest-Supported Dumbbell Row",
+        note: "",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Dumbbell Fly — Wide Arc",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Suitcase Carry",
+        note: "Bobby's note: I skipped this one this time.",
+        sets: [
+          { duration: null, feel: null },
+          { duration: null, feel: null },
+          { duration: null, feel: null },
+          { duration: null, feel: null }
+        ]
+      },
+      {
+        name: "Abdominal Crunch",
+        note: "Bobby's note: I really enjoy this. First logged Abdominal Crunch (added to Full-Body C 2026-11-26).",
+        sets: [
+          { reps: 20, weight: 40, feel: "Just right" },
+          { reps: 20, weight: 50, feel: "Just right" },
+          { reps: 20, weight: 60, feel: "Just right" }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body C guide at Lifetime Gym, synced through JSONBin. startedAt 2026-11-29T15:26:14.700Z, endedAt 2026-11-29T17:00:25.174Z (10:26 AM-12:00 PM EST, ~94 min). Suitcase Carry skipped (the bin held 4 empty sets at a prefilled 40 lb, logged as not performed). Leg Press went through all three sets at 160/180/200 lb. Merged 2026-12-02."
   }
 ];
 
