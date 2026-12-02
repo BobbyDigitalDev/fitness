@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full-Body D — Workout Guide</title>
+<style>
+:root {
+  --bg: #0f1115; --surface: #191c23; --surface-2: #21252e; --border: #2b303b;
+  --text: #e8eaf0; --muted: #9aa1b0; --accent: #4ade80; --accent-2: #60a5fa;
+  --warn: #fbbf24; --orange: #fb923c; --danger: #f87171; --radius: 14px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5; padding: 16px; max-width: 720px; margin: 0 auto;
+}
+a { color: var(--accent-2); }
+.back-link { display: inline-block; color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; text-decoration: none; margin-right: 14px; }
+.back-link:hover { color: var(--text); }
+.progress-link { display: inline-block; color: var(--accent-2); font-size: 0.85rem; margin-bottom: 14px; text-decoration: none; }
+.progress-link:hover { text-decoration: underline; }
+h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+.subtitle { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 6px; margin-bottom: 18px; }
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+.safety-box { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.6; }
+.safety-box b { color: var(--text); }
+.section-title { font-size: 1.05rem; font-weight: 700; margin: 20px 4px 10px; }
+.focus-text { color: var(--text); font-size: 0.92rem; line-height: 1.6; margin: 0 4px 18px; }
+.exercise-card img {
+  display: block; width: 100%; max-height: 320px; object-fit: contain;
+  background: var(--surface-2); border-radius: 10px; margin-bottom: 14px;
+}
+.exercise-body { }
+.exercise-name { font-size: 1.05rem; font-weight: 700; }
+.exercise-target { color: var(--orange); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; margin-bottom: 2px; }
+.exercise-muscles { color: var(--muted); font-size: 0.85rem; font-style: italic; margin-bottom: 8px; }
+.exercise-cue { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+.sets-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.sets-table th { text-align: left; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0 6px 6px 0; border-bottom: 1px solid var(--border); }
+.sets-table td { padding: 6px 6px 6px 0; }
+.sets-table input, .sets-table select {
+  width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 8px; font-size: 0.9rem; font-family: inherit;
+}
+.sets-table select.ql-feel { font-size: 0.82rem; padding: 6px 4px; }
+.exercise-notes { margin-top: 12px; }
+.exercise-notes label { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.exercise-notes textarea {
+  width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; font-family: inherit; line-height: 1.4; resize: vertical;
+}
+.save-bar { background: var(--bg); padding: 14px 0 6px; margin-top: 10px; }
+.save-btn {
+  width: 100%; background: var(--accent); color: #0f1115; border: none; border-radius: 10px;
+  padding: 14px; font-size: 1rem; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.save-status { margin-top: 10px; font-size: 0.85rem; text-align: center; }
+.save-status.ok { color: var(--accent); }
+.save-status.err { color: var(--danger); }
+.save-status.info { color: var(--muted); }
+.closing-note { color: var(--muted); font-size: 0.82rem; line-height: 1.5; margin-top: 16px; }
+.session-timer-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.session-timer-label { font-size: 0.88rem; color: var(--muted); }
+.session-timer-label.active { color: var(--accent); font-weight: 700; }
+.session-timer-label.done { color: var(--accent-2); font-weight: 700; }
+.start-btn { background: var(--accent-2); color: #0f1115; border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.9rem; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.start-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* Lock screen (identical to index.html's — kept in sync by hand, 4 files total) */
+body.locked { overflow: hidden; }
+.lock-screen { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lock-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; width: 100%; max-width: 320px; text-align: center; }
+.lock-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.lock-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+.lock-input { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 1rem; font-family: inherit; margin-bottom: 12px; }
+.lock-button { width: 100%; background: var(--accent-2); color: #0f1115; border: none; border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+.lock-error { color: var(--danger); font-size: 0.82rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<!-- CLAUDE REMINDER: This lock screen is a hand-kept copy of index.html's —
+     there are 4 files total (index.html + 3 guides) that need the exact
+     same passphrase. If it ever changes, update all 4. Not real security,
+     see index.html's own reminder for why. -->
+
+<div id="lockScreen" class="lock-screen">
+  <div class="lock-box">
+    <div class="lock-title">🔒 Workout Guide</div>
+    <div class="lock-sub">Enter the passphrase to continue</div>
+    <input type="password" id="lockInput" class="lock-input" placeholder="Passphrase" autocomplete="off" />
+    <button id="lockSubmit" class="lock-button" type="button">Unlock</button>
+    <div class="lock-error" id="lockError" style="display:none;">Wrong passphrase — try again.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CORRECT_PASSPHRASE = 'fitness';
+  var lockScreen = document.getElementById('lockScreen');
+  var input = document.getElementById('lockInput');
+  var button = document.getElementById('lockSubmit');
+  var errorEl = document.getElementById('lockError');
+  function tryUnlock() {
+    if (input.value === CORRECT_PASSPHRASE) {
+      localStorage.setItem('fitnessUnlocked', 'true');
+      lockScreen.style.display = 'none';
+      document.body.classList.remove('locked');
+    } else {
+      errorEl.style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  }
+  button.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  if (localStorage.getItem('fitnessUnlocked') === 'true') {
+    lockScreen.style.display = 'none';
+  } else {
+    document.body.classList.add('locked');
+    setTimeout(function () { input.focus(); }, 50);
+  }
+})();
+</script>
+
+<a class="back-link" href="../index.html">&larr; Back to dashboard</a>
+<a class="progress-link" href="progress-full-body-d.html">📈 View Progress</a>
+<h1>Full-Body D</h1>
+<div class="subtitle">Free-Weight Strength · Life Time · ~60–75 min</div>
+
+<div class="safety-box"><b>Before anything else:</b> start your Fitbit workout tracking now, before you do your warm-up — it's easy to forget once you're moving, and starting late throws off the session's cardio load, zone minutes, and calorie numbers.<br><br><b>Warm-up (5–10 min):</b> 5 min light cardio (brisk walk, bike, or rower, easy pace) &rarr; arm circles and band pull-aparts, 15–20 reps each &rarr; one light warm-up set of exercise #1 (light plates, 12–15 easy reps) before loading real weight.<br><br>Several moves here have you lying, seated, or bending forward: move between positions calmly rather than popping up fast — blood pressure medication can cause dizziness on standing. Hydrate before, during, and after.</div>
+
+<div class="section-title">Today's Full-Body Focus</div>
+<div class="focus-text">Today moves off the machines to the racks and dumbbells. A heavy hinge (deadlift) and a barbell row load the whole back, a box-assisted negative pull-up builds toward a real pull-up, then a neutral-grip dumbbell press, a split squat and an Arnold press cover chest, legs and all three shoulder heads. Hanging knee raises finish the core. Start every barbell lift lighter than you think you need to: this is a new movement set, so the first session is about learning the pattern, not setting records.</div>
+
+
+<div class="card session-timer-card">
+  <div class="session-timer-label" id="sessionTimerLabel">Not started — tap when you do your first set</div>
+  <button class="start-btn" id="startBtn" type="button">▶ Start Session</button>
+</div>
+
+<div class="section-title">The Session</div>
+
+  <div class="card exercise-card" data-exercise-idx="0" data-exercise-name="Barbell Deadlift">
+    <img src="images/barbell_deadlift.jpg" alt="Barbell Deadlift" />
+    <div class="exercise-body">
+      <div class="exercise-name">1. Barbell Deadlift</div>
+      <div class="exercise-target">LEG · POSTERIOR CHAIN</div>
+      <div class="exercise-muscles">Hamstrings, glutes and the muscles along the spine, with the traps and grip assisting.</div>
+      <div class="exercise-cue">Bar over the middle of your foot, hips higher than your knees, back flat, shoulders just in front of the bar. Hands just outside your knees (hook or mixed grip, straps are fine if your grip gives out before your legs). Brace your abs, push the floor away and stand tall, squeezing your glutes at the top without leaning back. Lower by pushing your hips back first, keeping the bar close to your legs. Your Romanian deadlift working weight is a sensible ceiling for the first session. Rest 2 min before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Weight (lb)</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="0" data-set="0" placeholder="5-8" /></td><td><span class="ql-weight-slot" data-ex="0" data-set="0" data-exname="Barbell Deadlift"></span></td><td><select class="ql-feel" data-ex="0" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="0" data-set="1" placeholder="5-8" /></td><td><span class="ql-weight-slot" data-ex="0" data-set="1" data-exname="Barbell Deadlift"></span></td><td><select class="ql-feel" data-ex="0" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="0" data-set="2" placeholder="5-8" /></td><td><span class="ql-weight-slot" data-ex="0" data-set="2" data-exname="Barbell Deadlift"></span></td><td><select class="ql-feel" data-ex="0" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-0">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-0" data-ex="0" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="1" data-exercise-name="Barbell Bent-Over Row">
+    <img src="images/barbell_row.jpg" alt="Barbell Bent-Over Row" />
+    <div class="exercise-body">
+      <div class="exercise-name">2. Barbell Bent-Over Row</div>
+      <div class="exercise-target">PULL · BACK THICKNESS</div>
+      <div class="exercise-muscles">Mid-back — the muscles between the shoulder blades.</div>
+      <div class="exercise-cue">Overhand grip just outside your knees, torso hinged about 45 degrees, back flat, knees slightly bent. Pull the bar to your lower ribs, driving your elbows back and squeezing your shoulder blades together, then lower under control. No jerking with your hips. Use less than your deadlift. Rest 90 sec before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Weight (lb)</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="1" data-set="0" placeholder="8-10" /></td><td><span class="ql-weight-slot" data-ex="1" data-set="0" data-exname="Barbell Bent-Over Row"></span></td><td><select class="ql-feel" data-ex="1" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="1" data-set="1" placeholder="8-10" /></td><td><span class="ql-weight-slot" data-ex="1" data-set="1" data-exname="Barbell Bent-Over Row"></span></td><td><select class="ql-feel" data-ex="1" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="1" data-set="2" placeholder="8-10" /></td><td><span class="ql-weight-slot" data-ex="1" data-set="2" data-exname="Barbell Bent-Over Row"></span></td><td><select class="ql-feel" data-ex="1" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-1">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-1" data-ex="1" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="2" data-exercise-name="Plyo-Box Negative Pull-up">
+    <img src="images/negative_pullup.jpg" alt="Plyo-Box Negative Pull-up" />
+    <div class="exercise-body">
+      <div class="exercise-name">3. Plyo-Box Negative Pull-up</div>
+      <div class="exercise-target">PULL · BACK WIDTH</div>
+      <div class="exercise-muscles">Lats — the wide muscles that create back width.</div>
+      <div class="exercise-cue">Place the plyo box under the rack's pull-up bar. Step up, take an overhand grip about shoulder width and use the box to get your chin above the bar. Lift your feet off the box and lower yourself over 3 to 5 seconds until your arms are straight, then step back onto the box. That is one rep. Never drop or jump down. Stop the set when you can no longer control the lowering. Rest 90 sec before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="2" data-set="0" placeholder="3-5" /></td><td><select class="ql-feel" data-ex="2" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="2" data-set="1" placeholder="3-5" /></td><td><select class="ql-feel" data-ex="2" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="2" data-set="2" placeholder="3-5" /></td><td><select class="ql-feel" data-ex="2" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-2">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-2" data-ex="2" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="3" data-exercise-name="Neutral-Grip DB Bench Press">
+    <img src="images/neutral_grip_db_bench.jpg" alt="Neutral-Grip DB Bench Press" />
+    <div class="exercise-body">
+      <div class="exercise-name">4. Neutral-Grip DB Bench Press</div>
+      <div class="exercise-target">PUSH · CHEST</div>
+      <div class="exercise-muscles">Chest, with shoulders and triceps assisting.</div>
+      <div class="exercise-cue">Lie on a flat bench with the dumbbells held so your palms face each other the whole way. Elbows about 45 degrees from your sides. Lower until your upper arms are about level with the bench, then press up over your chest. Keep the weight light enough to control. If an elbow clicks, stop the set and note it. Rest 90 sec before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Weight (lb)</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="3" data-set="0" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="3" data-set="0" data-exname="Neutral-Grip DB Bench Press"></span></td><td><select class="ql-feel" data-ex="3" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="3" data-set="1" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="3" data-set="1" data-exname="Neutral-Grip DB Bench Press"></span></td><td><select class="ql-feel" data-ex="3" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="3" data-set="2" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="3" data-set="2" data-exname="Neutral-Grip DB Bench Press"></span></td><td><select class="ql-feel" data-ex="3" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-3">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-3" data-ex="3" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="4" data-exercise-name="Bulgarian Split Squat">
+    <img src="images/bulgarian_split_squat.jpg" alt="Bulgarian Split Squat" />
+    <div class="exercise-body">
+      <div class="exercise-name">5. Bulgarian Split Squat</div>
+      <div class="exercise-target">LEG · UNILATERAL</div>
+      <div class="exercise-muscles">Quads and glutes, one leg at a time.</div>
+      <div class="exercise-cue">Put the top of one foot (laces down) on a flat bench behind you, with the other foot far enough forward that your front knee stays over your ankle at the bottom. Dumbbells at your sides. Lower until your front thigh is about parallel to the floor, torso upright, then press through the front heel. Do all reps on one leg, rest 60 sec, then do the other. Log the weight per hand.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Weight (lb)</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="4" data-set="0" placeholder="8-10 per leg" /></td><td><span class="ql-weight-slot" data-ex="4" data-set="0" data-exname="Bulgarian Split Squat"></span></td><td><select class="ql-feel" data-ex="4" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="4" data-set="1" placeholder="8-10 per leg" /></td><td><span class="ql-weight-slot" data-ex="4" data-set="1" data-exname="Bulgarian Split Squat"></span></td><td><select class="ql-feel" data-ex="4" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="4" data-set="2" placeholder="8-10 per leg" /></td><td><span class="ql-weight-slot" data-ex="4" data-set="2" data-exname="Bulgarian Split Squat"></span></td><td><select class="ql-feel" data-ex="4" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-4">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-4" data-ex="4" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="5" data-exercise-name="Seated DB Arnold Press">
+    <img src="images/arnold_press.jpg" alt="Seated DB Arnold Press" />
+    <div class="exercise-body">
+      <div class="exercise-name">6. Seated DB Arnold Press</div>
+      <div class="exercise-target">PUSH · ALL THREE DELT HEADS</div>
+      <div class="exercise-muscles">Front, side and rear shoulder muscles, with the triceps assisting.</div>
+      <div class="exercise-cue">Sit on a bench with the back pad nearly upright. Start with the dumbbells at chest height, palms facing you, elbows in front. As you press up, rotate your palms outward so they face forward at the top, then reverse on the way down. Go lighter than your regular dumbbell press. The rotation changes how your elbows move, so if one clicks, stop the set and note it. Rest 90 sec before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Weight (lb)</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="5" data-set="0" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="5" data-set="0" data-exname="Seated DB Arnold Press"></span></td><td><select class="ql-feel" data-ex="5" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="5" data-set="1" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="5" data-set="1" data-exname="Seated DB Arnold Press"></span></td><td><select class="ql-feel" data-ex="5" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="5" data-set="2" placeholder="10-12" /></td><td><span class="ql-weight-slot" data-ex="5" data-set="2" data-exname="Seated DB Arnold Press"></span></td><td><select class="ql-feel" data-ex="5" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-5">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-5" data-ex="5" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card exercise-card" data-exercise-idx="6" data-exercise-name="Hanging Knee Raise">
+    <img src="images/hanging_knee_raise.jpg" alt="Hanging Knee Raise" />
+    <div class="exercise-body">
+      <div class="exercise-name">7. Hanging Knee Raise</div>
+      <div class="exercise-target">CORE · LOWER ABS + HIP FLEXORS</div>
+      <div class="exercise-muscles">Lower abdominals and hip flexors, with grip and forearms working to hold on.</div>
+      <div class="exercise-cue">Hang from the rack bar with an overhand grip, arms straight and shoulders pulled down. Raise your knees to hip height or higher without swinging, then lower slowly. If your grip gives out before your abs do, stop the set and note it. Rest 60 sec before your next set.</div>
+      <table class="sets-table">
+        <thead><tr><th>Set</th><th>Reps</th><th>Feel</th></tr></thead>
+        <tbody><tr><td>Set 1</td><td><input type="number" class="ql-reps" data-ex="6" data-set="0" placeholder="10-15" /></td><td><select class="ql-feel" data-ex="6" data-set="0"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 2</td><td><input type="number" class="ql-reps" data-ex="6" data-set="1" placeholder="10-15" /></td><td><select class="ql-feel" data-ex="6" data-set="1"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr><tr><td>Set 3</td><td><input type="number" class="ql-reps" data-ex="6" data-set="2" placeholder="10-15" /></td><td><select class="ql-feel" data-ex="6" data-set="2"><option value="">—</option><option value="Easy">💪 Easy</option><option value="Just right">🎯 Just right</option><option value="Hard">😓 Hard</option><option value="Too much">⚠️ Too much</option></select></td></tr></tbody>
+      </table>
+      <div class="exercise-notes">
+        <label for="notes-6">Notes / modifications</label>
+        <textarea class="ql-notes" id="notes-6" data-ex="6" rows="2" placeholder="Form tweaks, injury workarounds, anything worth remembering — e.g. did these on my knees, varied hand angle, used the dumbbells as handles to keep my wrist straight."></textarea>
+      </div>
+    </div>
+  </div>
+
+
+<div class="save-bar">
+  <button class="save-btn" id="saveBtn" type="button">Save Session</button>
+  <div class="save-status" id="saveStatus"></div>
+</div>
+
+<div class="closing-note">Everything you log here syncs to the dashboard right away and gets folded into your permanent workout history next time you're in a session with Claude.</div>
+
+<script src="../quicklog-config.js"></script>
+<script src="../data.js"></script>
+<script>
+  const EXERCISES = [{"name": "Barbell Deadlift", "setCount": 3, "isHold": false}, {"name": "Barbell Bent-Over Row", "setCount": 3, "isHold": false}, {"name": "Plyo-Box Negative Pull-up", "setCount": 3, "isHold": false}, {"name": "Neutral-Grip DB Bench Press", "setCount": 3, "isHold": false}, {"name": "Bulgarian Split Squat", "setCount": 3, "isHold": false}, {"name": "Seated DB Arnold Press", "setCount": 3, "isHold": false}, {"name": "Hanging Knee Raise", "setCount": 3, "isHold": false}];
+  const GUIDE_DATE_TODAY = new Date().toISOString().slice(0, 10);
+
+  // Session start/end timestamps — captured explicitly rather than
+  // inferred later from Fitbit's auto-detected walks (which are frequently
+  // off by 30+ min from when lifting actually started/stopped). Start is
+  // The owner's own tap, End is whenever he hits Save Session.
+  let sessionStartedAt = null;
+  let timerInterval = null;
+  const startBtn = document.getElementById('startBtn');
+  const timerLabel = document.getElementById('sessionTimerLabel');
+
+  function formatElapsed(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  startBtn.addEventListener('click', () => {
+    sessionStartedAt = new Date();
+    startBtn.disabled = true;
+    startBtn.textContent = 'Started ' + sessionStartedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    timerLabel.classList.add('active');
+    timerLabel.textContent = 'In progress — 0:00';
+    timerInterval = setInterval(() => {
+      timerLabel.textContent = 'In progress — ' + formatElapsed(Date.now() - sessionStartedAt.getTime());
+    }, 1000);
+  });
+
+  // Fuzzy match: does the guide's exercise name and a historical
+  // gymWorkoutsData exercise name refer to the same lift, even if the
+  // exact wording differs (e.g. "Lat Pulldown" here vs "Lat Pulldown
+  // (Technogym Vertical Traction)" in an actual logged session)? Bare
+  // substring check, case-insensitive, either direction — deliberately
+  // simple rather than a fuzzy-distance algorithm, since false negatives
+  // (missing a real match) are much safer here than false positives
+  // (recommending a weight from a genuinely different exercise).
+  function namesMatch(a, b) {
+    const na = a.toLowerCase(), nb = b.toLowerCase();
+    return na.includes(nb) || nb.includes(na);
+  }
+
+  // Finds the most recent logged session with a matching exercise name,
+  // returns that set's weight, or null if there's no history yet.
+  function findLastWeight(exerciseName, setIndex) {
+    const sessions = [...gymWorkoutsData].sort((a, b) => b.date.localeCompare(a.date));
+    for (const session of sessions) {
+      const match = session.exercises.find(e => namesMatch(e.name, exerciseName));
+      if (match && match.sets[setIndex] && match.sets[setIndex].weight != null) {
+        return match.sets[setIndex].weight;
+      }
+    }
+    return null;
+  }
+
+  // Fixed 10–200 lb list in 5 lb increments, every set, every exercise,
+  // plus an "Other…" option that reveals a free-number input — the pure
+  // dropdown (2026-09-03) had no way to log an off-increment weight (e.g.
+  // a pair of 12 lb dumbbells, the only ones free on the rack for Sept 15's
+  // Lateral Raises), so brought a narrow custom-entry escape valve back
+  // 2026-09-17 per the owner's request, while keeping the 5 lb list as the
+  // default path for the common case. If last time's weight lands on the
+  // list, that option is preselected; if it doesn't (a past custom entry),
+  // "Other…" is preselected instead and the input is pre-filled with it.
+  function buildWeightControl(slot) {
+    const exName = slot.dataset.exname;
+    const setIdx = Number(slot.dataset.set);
+    const last = findLastWeight(exName, setIdx);
+    const lastOnList = last != null && last >= 10 && last <= 200 && last % 5 === 0;
+    const options = [];
+    for (let w = 10; w <= 200; w += 5) options.push(w);
+    const selectHtml = `<option value="">— select —</option>` + options.map(v =>
+      `<option value="${v}"${lastOnList && v === last ? ' selected' : ''}>${v} lb${lastOnList && v === last ? ' (last time)' : ''}</option>`
+    ).join('') + `<option value="other"${last != null && !lastOnList ? ' selected' : ''}>Other…</option>`;
+    const customVal = last != null && !lastOnList ? last : '';
+    slot.innerHTML = `<select class="ql-weight-select" data-ex="${slot.dataset.ex}" data-set="${setIdx}">${selectHtml}</select>` +
+      `<input type="number" step="0.5" min="0" class="ql-weight-custom" data-set="${setIdx}" placeholder="lb" value="${customVal}" style="margin-top:6px; display:${customVal !== '' ? 'block' : 'none'};">`;
+    const selectEl = slot.querySelector('.ql-weight-select');
+    const customEl = slot.querySelector('.ql-weight-custom');
+    selectEl.addEventListener('change', () => {
+      customEl.style.display = selectEl.value === 'other' ? 'block' : 'none';
+      if (selectEl.value === 'other') customEl.focus();
+    });
+  }
+
+  document.querySelectorAll('.ql-weight-slot').forEach(buildWeightControl);
+
+  // Draft autosave (added 2026-10-15) — on iPhone Safari an accidental
+  // edge-swipe or reload used to wipe every weight/rep/feel/note entered so
+  // far. Every input is now mirrored to localStorage on this device and
+  // restored on reload, keyed by guide + date; the draft is cleared once
+  // Save Session succeeds, and ignored if it's older than 18 hours.
+  const DRAFT_KEY = 'workoutDraft:2026-12-02-full-body-d-guide:' + GUIDE_DATE_TODAY;
+  function draftControls() {
+    return Array.from(document.querySelectorAll('.exercise-card')).flatMap(card =>
+      Array.from(card.querySelectorAll('input, select, textarea')));
+  }
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        startedAt: sessionStartedAt ? sessionStartedAt.toISOString() : null,
+        values: draftControls().map(el => el.value),
+        savedAt: Date.now(),
+      }));
+    } catch (e) {}
+  }
+  function restoreDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.values) || Date.now() - d.savedAt > 18 * 3600 * 1000) {
+        localStorage.removeItem(DRAFT_KEY);
+        return;
+      }
+      const controls = draftControls();
+      if (d.values.length !== controls.length) return;
+      controls.forEach((el, i) => { el.value = d.values[i]; });
+      document.querySelectorAll('.ql-weight-select').forEach(sel => {
+        const custom = sel.parentElement.querySelector('.ql-weight-custom');
+        if (custom) custom.style.display = (sel.value === 'other' || custom.value !== '') ? 'block' : 'none';
+      });
+      if (d.startedAt) {
+        sessionStartedAt = new Date(d.startedAt);
+        startBtn.disabled = true;
+        startBtn.textContent = 'Started ' + sessionStartedAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        timerLabel.classList.add('active');
+        timerLabel.textContent = 'In progress — ' + formatElapsed(Date.now() - sessionStartedAt.getTime());
+        timerInterval = setInterval(() => {
+          timerLabel.textContent = 'In progress — ' + formatElapsed(Date.now() - sessionStartedAt.getTime());
+        }, 1000);
+      }
+      const st = document.getElementById('saveStatus');
+      st.textContent = 'Restored your unsaved entries from this device.'; st.className = 'save-status info';
+    } catch (e) {}
+  }
+  document.addEventListener('input', e => { if (e.target.closest && e.target.closest('.exercise-card')) saveDraft(); });
+  document.addEventListener('change', e => { if (e.target.closest && e.target.closest('.exercise-card')) saveDraft(); });
+  startBtn.addEventListener('click', saveDraft);
+  restoreDraft();
+
+  // Per-set feel dropdown — replaced the old single end-of-exercise feel
+  // picker (2026-08-15) so a set-by-set read shows exactly where a session
+  // started to break down, instead of one overall rating for the whole
+  // exercise.
+  function getFeelValue(exIdx, setIdx) {
+    const card = document.querySelectorAll('.exercise-card')[exIdx];
+    const sel = card.querySelector(`.ql-feel[data-set="${setIdx}"]`);
+    return sel && sel.value !== '' ? sel.value : null;
+  }
+
+  function getWeightValue(exIdx, setIdx) {
+    const card = document.querySelector(`[data-exercise-idx="${exIdx}"]`);
+    const select = card.querySelector(`.ql-weight-select[data-set="${setIdx}"]`);
+    if (!select || select.value === '') return null;
+    if (select.value === 'other') {
+      const custom = card.querySelector(`.ql-weight-custom[data-set="${setIdx}"]`);
+      return custom && custom.value !== '' ? Number(custom.value) : null;
+    }
+    return Number(select.value);
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', async () => {
+    const statusEl = document.getElementById('saveStatus');
+    const saveBtn = document.getElementById('saveBtn');
+
+    const exercisesOut = EXERCISES.map((meta, idx) => {
+      const card = document.querySelectorAll('.exercise-card')[idx];
+      const notesEl = card.querySelector('.ql-notes');
+      const note = notesEl && notesEl.value.trim() !== '' ? notesEl.value.trim() : '';
+      let sets;
+      if (meta.isHold) {
+        sets = Array.from({ length: meta.setCount }, (_, i) => {
+          const input = card.querySelector(`.ql-duration[data-set="${i}"]`);
+          return {
+            duration: input.value === '' ? null : Number(input.value),
+            weight: getWeightValue(idx, i),
+            feel: getFeelValue(idx, i),
+          };
+        });
+      } else {
+        sets = Array.from({ length: meta.setCount }, (_, i) => {
+          const reps = card.querySelector(`.ql-reps[data-set="${i}"]`);
+          return {
+            reps: reps.value === '' ? null : Number(reps.value),
+            weight: getWeightValue(idx, i),
+            feel: getFeelValue(idx, i),
+          };
+        });
+      }
+      return { name: meta.name, note, sets };
+    });
+
+    const hasAnyData = exercisesOut.some(ex => ex.note !== '' || ex.sets.some(s => (s.reps != null || s.weight != null || s.duration != null)));
+    if (!hasAnyData) {
+      statusEl.textContent = 'Fill in at least one set before saving.'; statusEl.className = 'save-status err';
+      return;
+    }
+
+    const sessionEndedAt = new Date();
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    if (sessionStartedAt) {
+      timerLabel.classList.remove('active');
+      timerLabel.classList.add('done');
+      timerLabel.textContent = 'Session logged — ' + formatElapsed(sessionEndedAt.getTime() - sessionStartedAt.getTime()) + ' total';
+    }
+
+    const entry = {
+      type: 'workout',
+      date: GUIDE_DATE_TODAY,
+      guide: '2026-12-02-full-body-d-guide',
+      exercises: exercisesOut,
+      startedAt: sessionStartedAt ? sessionStartedAt.toISOString() : null,
+      endedAt: sessionEndedAt.toISOString(),
+      loggedAt: new Date().toISOString(),
+    };
+
+    if (!quicklogConfigured()) {
+      statusEl.textContent = 'Not synced yet (setup pending) — this will be lost on refresh.'; statusEl.className = 'save-status info';
+      return;
+    }
+
+    saveBtn.disabled = true;
+    statusEl.textContent = 'Saving…'; statusEl.className = 'save-status info';
+    try {
+      const pending = await fetchPendingEntries();
+      pending.push(entry);
+      await savePendingEntries(pending);
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      statusEl.textContent = 'Saved ✅ — synced, pending review next session.'; statusEl.className = 'save-status ok';
+    } catch (err) {
+      statusEl.textContent = "Couldn't save — check your connection and try again."; statusEl.className = 'save-status err';
+      console.error(err);
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
