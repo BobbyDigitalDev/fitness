@@ -3276,6 +3276,182 @@ const gymWorkoutsData = [
       }
     ],
     note: "Session against the Full-Body C guide at Lifetime Gym, synced through JSONBin. startedAt 2026-11-29T15:26:14.700Z, endedAt 2026-11-29T17:00:25.174Z (10:26 AM-12:00 PM EST, ~94 min). Suitcase Carry skipped (the bin held 4 empty sets at a prefilled 40 lb, logged as not performed). Leg Press went through all three sets at 160/180/200 lb. Merged 2026-12-02."
+  },
+  {
+    date: "2026-12-03",
+    gym: "Lifetime Gym",
+    label: "Full-Body A",
+    startTime: "18:06",
+    endTime: "19:29",
+    duration: 83,
+    exercises: [
+      {
+        name: "Incline Chest Press",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lat Pulldown",
+        note: "",
+        sets: [
+          { reps: 20, weight: 105, feel: "Just right" },
+          { reps: 15, weight: 120, feel: "Just right" },
+          { reps: 10, weight: 125, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Press",
+        note: "Bobby's note: My right knee was clicking most on that last rep.",
+        sets: [
+          { reps: 20, weight: 160, feel: "Just right" },
+          { reps: 20, weight: 180, feel: "Just right" },
+          { reps: 20, weight: 200, feel: "Hard" }
+        ]
+      },
+      {
+        name: "Lateral Raises",
+        note: "",
+        sets: [
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Chest-Supported Dumbbell Row",
+        note: "",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Dumbbell Fly — Wide Arc",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Forearm Plank",
+        note: "Bobby's note: I did the abdominal crunch machine instead of planks. Plank not performed.",
+        sets: [
+          { duration: null, feel: null },
+          { duration: null, feel: null },
+          { duration: null, feel: null }
+        ]
+      },
+      {
+        name: "Abdominal Crunch",
+        note: "Bobby's note (written in the Forearm Plank slot): did the abdominal crunch machine instead of planks, 20 reps each at 50 / 60 / 70 lb. Feel not recorded. Substituted for the plank this session; not part of the Full-Body A guide.",
+        sets: [
+          { reps: 20, weight: 50, feel: null },
+          { reps: 20, weight: 60, feel: null },
+          { reps: 20, weight: 70, feel: null }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body A guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-03T23:06:49.918Z, endedAt 2026-12-04T00:29:40.522Z (6:06-7:29 PM EST, ~83 min). Right knee clicking on the last Leg Press rep (Bobby's note), a different joint from the elbow clicking logged on 2026-11-18 (right) and 2026-11-25 (left); recorded as facts, not a diagnosis. Dumbbell Fly and Chest-Supported Row now have illustrations in the guide. Merged 2026-12-08."
+  },
+  {
+    date: "2026-12-06",
+    gym: "Lifetime Gym",
+    label: "Full-Body C",
+    startTime: "14:19",
+    endTime: "15:58",
+    duration: 99,
+    exercises: [
+      {
+        name: "Incline Chest Press",
+        note: "",
+        sets: [
+          { reps: 13, weight: 30, feel: "Just right" },
+          { reps: 12, weight: 30, feel: "Just right" },
+          { reps: 12, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lat Pulldown",
+        note: "Set 3 reps were blank in the app; Bobby confirmed 10 on 2026-12-08.",
+        sets: [
+          { reps: 20, weight: 115, feel: "Just right" },
+          { reps: 15, weight: 120, feel: "Just right" },
+          { reps: 10, weight: 125, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Press",
+        note: "Bobby's note: I had to go half as deep as I normally do because I did over 5 miles on a run.",
+        sets: [
+          { reps: 20, weight: 160, feel: "Hard" },
+          { reps: 20, weight: 160, feel: "Hard" },
+          { reps: 20, weight: 160, feel: "Hard" }
+        ]
+      },
+      {
+        name: "Leg Curl",
+        note: "Set 3 was logged as 90 reps in the bin; Bobby confirmed 20 reps on 2026-12-08.",
+        sets: [
+          { reps: 20, weight: 60, feel: "Just right" },
+          { reps: 20, weight: 70, feel: "Just right" },
+          { reps: 20, weight: 80, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lateral Raises",
+        note: "",
+        sets: [
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Chest-Supported Dumbbell Row",
+        note: "",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Dumbbell Fly — Wide Arc",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Suitcase Carry",
+        note: "Bobby confirmed on 2026-12-08 that he skipped this (the bin held 4 empty sets at a prefilled 40 lb).",
+        sets: [
+          { duration: null, feel: null },
+          { duration: null, feel: null },
+          { duration: null, feel: null },
+          { duration: null, feel: null }
+        ]
+      },
+      {
+        name: "Abdominal Crunch",
+        note: "Bobby confirmed on 2026-12-08 that he skipped this (the bin held only prefilled weights 40 / 50 / 60 lb, no reps or feel).",
+        sets: [
+          { reps: null, weight: null, feel: null },
+          { reps: null, weight: null, feel: null },
+          { reps: null, weight: null, feel: null }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body C guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-06T19:19:31.324Z, endedAt 2026-12-06T20:58:29.731Z (2:19-3:58 PM EST, ~99 min). Done after a run of over 5 miles: Leg Press went only half as deep as usual, stayed at 160 lb for all 3 sets and every set was tagged Hard (160 / 180 / 200 lb on 2026-12-03). Corrected values confirmed by Bobby on 2026-12-08: Lat Pulldown set 3 = 10 reps, Leg Curl set 3 = 20 reps. Suitcase Carry and Abdominal Crunch skipped. Merged 2026-12-08."
   }
 ];
 
