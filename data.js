@@ -3599,7 +3599,7 @@ const gymWorkoutsData = [
         ]
       }
     ],
-    note: "Session against the Full-Body B guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-10T23:01:08.502Z, endedAt 2026-12-11T00:26:32.034Z (6:01-7:26 PM EST, ~85 min). Bobby flagged that the Half-Kneeling DB Anti-Rotation Press illustration (added 2026-12-02) does not match how he does it: he holds the dumbbell with both hands and extends his arms. Illustration to be corrected. Merged 2026-12-14."
+    note: "Session against the Full-Body B guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-10T23:01:08.502Z, endedAt 2026-12-11T00:26:32.034Z (6:01-7:26 PM EST, ~85 min). Bobby flagged that the Half-Kneeling DB Anti-Rotation Press illustration (added 2026-12-02) does not match how he does it: he holds the dumbbell with both hands and extends his arms. Illustration corrected 2026-12-14 (large vertical 35 lb dumbbell, both hands on the handle, goblet style). Merged 2026-12-14."
   },
   {
     date: "2026-12-12",
