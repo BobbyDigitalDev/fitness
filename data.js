@@ -3452,6 +3452,247 @@ const gymWorkoutsData = [
       }
     ],
     note: "Session against the Full-Body C guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-06T19:19:31.324Z, endedAt 2026-12-06T20:58:29.731Z (2:19-3:58 PM EST, ~99 min). Done after a run of over 5 miles: Leg Press went only half as deep as usual, stayed at 160 lb for all 3 sets and every set was tagged Hard (160 / 180 / 200 lb on 2026-12-03). Corrected values confirmed by Bobby on 2026-12-08: Lat Pulldown set 3 = 10 reps, Leg Curl set 3 = 20 reps. Suitcase Carry and Abdominal Crunch skipped. Merged 2026-12-08."
+  },
+  {
+    date: "2026-12-08",
+    gym: "Lifetime Gym",
+    label: "Full-Body D",
+    startTime: "18:06",
+    endTime: "19:32",
+    duration: 86,
+    exercises: [
+      {
+        name: "Barbell Deadlift",
+        note: "Weight confirmed by Bobby on 2026-12-08: 94 lb as logged.",
+        sets: [
+          { reps: 15, weight: 94, feel: "Just right" },
+          { reps: 15, weight: 94, feel: "Just right" },
+          { reps: 15, weight: 94, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Barbell Bent-Over Row",
+        note: "Weight confirmed by Bobby on 2026-12-08: 94 lb as logged.",
+        sets: [
+          { reps: 15, weight: 94, feel: "Just right" },
+          { reps: 15, weight: 94, feel: "Just right" },
+          { reps: 15, weight: 94, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Plyo-Box Negative Pull-up",
+        note: "Bodyweight, box-assisted negatives.",
+        sets: [
+          { reps: 10, weight: null, feel: "Just right" },
+          { reps: 5, weight: null, feel: "Just right" },
+          { reps: 5, weight: null, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Neutral-Grip DB Bench Press",
+        note: "Bobby's note: 30lbs per hand.",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Bulgarian Split Squat",
+        note: "Bobby's note: My knees are still sore from the run on Sunday. I did it while holding to something for support. Bodyweight (0 lb), 10 reps per set.",
+        sets: [
+          { reps: 10, weight: 0, feel: "Just right" },
+          { reps: 10, weight: 0, feel: "Just right" },
+          { reps: 10, weight: 0, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Seated DB Arnold Press",
+        note: "Bobby's note: 20lbs per hand. Set 3 weight was blank in the app; Bobby confirmed 20 lb on 2026-12-08.",
+        sets: [
+          { reps: 12, weight: 20, feel: "Just right" },
+          { reps: 12, weight: 20, feel: "Just right" },
+          { reps: 12, weight: 20, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Hanging Knee Raise",
+        note: "Bodyweight.",
+        sets: [
+          { reps: 5, weight: null, feel: "Just right" },
+          { reps: 6, weight: null, feel: "Just right" },
+          { reps: 10, weight: null, feel: "Just right" }
+        ]
+      }
+    ],
+    note: "First session against the Full-Body D guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-08T23:06:25.143Z, endedAt 2026-12-09T00:32:15.919Z (6:06-7:32 PM EST, ~86 min). Deadlift and Row both done at 94 lb for 15 reps (the guide suggests 5-8 reps for the deadlift, so this was a light first session), weights confirmed by Bobby. Knees still sore from a run of over 5 miles on 2026-12-06, so the Bulgarian Split Squat was done at bodyweight while holding onto something for support. Right knee also clicked on the Leg Press on 2026-12-03; recorded as facts, not a diagnosis. No elbow clicking noted on the Arnold Press or the Neutral-Grip Bench. Merged 2026-12-14."
+  },
+  {
+    date: "2026-12-10",
+    gym: "Lifetime Gym",
+    label: "Full-Body B",
+    startTime: "18:01",
+    endTime: "19:26",
+    duration: 85,
+    exercises: [
+      {
+        name: "Seated Shoulder Press",
+        note: "",
+        sets: [
+          { reps: 10, weight: 50, feel: "Just right" },
+          { reps: 10, weight: 50, feel: "Just right" },
+          { reps: 10, weight: 50, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Seated Cable Row",
+        note: "",
+        sets: [
+          { reps: 20, weight: 100, feel: "Just right" },
+          { reps: 20, weight: 120, feel: "Just right" },
+          { reps: 20, weight: 130, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Romanian Deadlift",
+        note: "",
+        sets: [
+          { reps: 12, weight: 94, feel: "Just right" },
+          { reps: 12, weight: 94, feel: "Just right" },
+          { reps: 12, weight: 94, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Extension",
+        note: "",
+        sets: [
+          { reps: 15, weight: 60, feel: "Just right" },
+          { reps: 15, weight: 60, feel: "Just right" },
+          { reps: 15, weight: 60, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Rear Delt Fly",
+        note: "Bobby's note: I was doing this as an inclined bench pull in before which is why I'm at a lighter weight now.",
+        sets: [
+          { reps: 12, weight: 25, feel: "Just right" },
+          { reps: 12, weight: 25, feel: "Just right" },
+          { reps: 12, weight: 25, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Flat/Machine Chest Press",
+        note: "",
+        sets: [
+          { reps: 20, weight: 60, feel: "Just right" },
+          { reps: 15, weight: 65, feel: "Just right" },
+          { reps: 15, weight: 70, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Half-Kneeling DB Anti-Rotation Press",
+        note: "Bobby's note: This illustration isn't quite right. I hold the 35lbs dumbbell with both hands and stretch them out.",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body B guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-10T23:01:08.502Z, endedAt 2026-12-11T00:26:32.034Z (6:01-7:26 PM EST, ~85 min). Bobby flagged that the Half-Kneeling DB Anti-Rotation Press illustration (added 2026-12-02) does not match how he does it: he holds the dumbbell with both hands and extends his arms. Illustration to be corrected. Merged 2026-12-14."
+  },
+  {
+    date: "2026-12-12",
+    gym: "Lifetime Gym",
+    label: "Full-Body C",
+    startTime: "14:01",
+    endTime: "15:26",
+    duration: 85,
+    exercises: [
+      {
+        name: "Incline Chest Press",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lat Pulldown",
+        note: "",
+        sets: [
+          { reps: 20, weight: 115, feel: "Just right" },
+          { reps: 15, weight: 120, feel: "Just right" },
+          { reps: 10, weight: 125, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Press",
+        note: "",
+        sets: [
+          { reps: 20, weight: 160, feel: "Just right" },
+          { reps: 20, weight: 180, feel: "Just right" },
+          { reps: 20, weight: 180, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Leg Curl",
+        note: "",
+        sets: [
+          { reps: 20, weight: 60, feel: "Just right" },
+          { reps: 20, weight: 70, feel: "Just right" },
+          { reps: 20, weight: 80, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Lateral Raises",
+        note: "",
+        sets: [
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" },
+          { reps: 15, weight: 15, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Chest-Supported Dumbbell Row",
+        note: "",
+        sets: [
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" },
+          { reps: 15, weight: 35, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Dumbbell Fly — Wide Arc",
+        note: "",
+        sets: [
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" },
+          { reps: 15, weight: 30, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Suitcase Carry",
+        note: "",
+        sets: [
+          { duration: 60, weight: 40, feel: "Just right" },
+          { duration: 74, weight: 40, feel: "Just right" },
+          { duration: 65, weight: 40, feel: "Just right" },
+          { duration: 68, weight: 40, feel: "Just right" }
+        ]
+      },
+      {
+        name: "Abdominal Crunch",
+        note: "Bobby's note: Skipped. (The bin held only prefilled weights 50 / 60 / 70 lb, no reps or feel.)",
+        sets: [
+          { reps: null, weight: null, feel: null },
+          { reps: null, weight: null, feel: null },
+          { reps: null, weight: null, feel: null }
+        ]
+      }
+    ],
+    note: "Session against the Full-Body C guide at Lifetime Gym, synced through JSONBin. startedAt 2026-12-12T19:01:35.347Z, endedAt 2026-12-12T20:26:14.615Z (2:01-3:26 PM EST, ~85 min). Suitcase Carry done this time at 40 lb for 60 / 74 / 65 / 68 seconds. Abdominal Crunch skipped. Merged 2026-12-14."
   }
 ];
 
